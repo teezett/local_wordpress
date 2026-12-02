@@ -16,7 +16,9 @@ Daten kommen aus UpdraftPlus-Backups. Sprache im Projekt: Deutsch (Kommentare, R
 
 Pro Seite eine Config `.db.<site>.env` (nicht im Git) und Daten unter `sites/<site>/{db-backups,wp-content}` (nicht im Git).
 Befehle immer mit `make SITE=<site> …`. Ohne `SITE` gelten `.db.env`, `db-backups/`, `wp-content/`.
-Aktuell eingerichtet: `lincoln` (https://www.lincoln-darmstadt.de, Backups in Google Drive).
+Aktuell eingerichtet:
+- `lincoln` (https://www.lincoln-darmstadt.de, Backups in Google Drive, Ports 8080/3306/8025)
+- `heinersyndikat` (https://heinersyndikat.de, Backups per FTPES über rclone-Remote `heiner-ftp`, WP 7.1.5/PHP 8.2/MySQL 5.7.35, Ports 8081/3307/8026)
 
 ```sh
 make SITE=lincoln fetch-backups   # neueste Sicherung je Teil (db/plugins/themes/uploads/others) holen
@@ -47,6 +49,8 @@ Seite: http://localhost:8080 · Mails: http://localhost:8025 (Ports pro Seite in
   weil der Ordner `UpdraftPlus` nur freigegeben ist). Beim Einrichten `client_id` leer lassen. Die geteilte
   rclone-Client-ID läuft 2026 aus: eigene Client-ID anlegen (https://rclone.org/drive/#making-your-own-client-id).
   Der Login im Browser geht nur interaktiv (`rclone config reconnect lincoln-backup:`).
+- **MySQL 5.7 (heinersyndikat):** nur als amd64-Image, auf Apple Silicon per Emulation (`DB_PLATFORM=linux/amd64` in der Config, `platform:` in `docker-compose.yml`).
+- **FTPES-Remote (`heiner-ftp`):** rclone-Typ `ftp` mit `explicit_tls=true`; Passwort nur interaktiv in `rclone config` eingeben.
 - **Versions-/Credential-Wechsel:** Danach einmal `make SITE=<site> reset`, sonst passt das DB-Volume nicht mehr.
 - **UpdraftPlus-Zips** enthalten ihren Ordner (`plugins/…`, `themes/…`, `uploads/…`) schon selbst; direkt nach `wp-content` entpacken.
 - `sed -i` ist auf macOS anders als auf Linux (`sed -i ''`); im Makefile wird kein `sed -i` mehr benutzt.

@@ -33,6 +33,7 @@ services:
 
   db:
     image: mysql:${MYSQL_VERSION:-8.0.41}
+    platform: ${DB_PLATFORM:-}
     restart: unless-stopped
     ports:
       - "127.0.0.1:${DB_PORT:-3306}:3306"
