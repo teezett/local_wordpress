@@ -35,10 +35,17 @@ Ein MySQL-Client auf dem Host ist **nicht** nötig.
 Jede Seite bekommt eine eigene Config und eigene Daten, mit `SITE=<name>` vor jedem Befehl:
 
 ```sh
-cp .db.template.env .db.seite-a.env     # anpassen, WP_PORT/DB_PORT/MAILPIT_PORT je Seite verschieden!
+make SITE=seite-a init-site      # legt .db.seite-a.env und sites/seite-a/ an
 make SITE=seite-a fetch-backups restore-all
 make SITE=seite-b up
 ```
+
+`init-site` nimmt `sites-config/<name>.env.example` als Vorlage (ohne Passwörter, im Git) und erzeugt
+neue Zufallspasswörter. Gibt es keine Vorlage, wird `.db.template.env` verwendet und muss angepasst werden
+(`PROD_URL`, Versionen, Ports; bei mehreren Seiten gleichzeitig `WP_PORT`, `DB_PORT`, `MAILPIT_PORT` verschieden).
+Die echten `.db.<name>.env` bleiben außerhalb von Git. Bei neuen Seiten die Vorlage ohne Passwörter nach
+`sites-config/` kopieren, damit sich die Einstellungen sichern lassen. Zugangsdaten für Google Drive/FTP liegen
+in `~/.config/rclone/rclone.conf` und müssen auf einem neuen Rechner mit `rclone config` neu eingerichtet werden.
 
 Daten liegen dann in `sites/<name>/db-backups` und `sites/<name>/wp-content`, die Container und Volumes
 sind pro Seite getrennt (`local_wordpress_<name>`). Ohne `SITE` gilt wie bisher `.db.env`, `db-backups/`, `wp-content/`.

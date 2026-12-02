@@ -11,11 +11,13 @@ Daten kommen aus UpdraftPlus-Backups. Sprache im Projekt: Deutsch (Kommentare, R
 - `scripts/restore-files.sh`: entpackt plugins/themes/uploads (aus `others` nur `languages/`) nach `wp-content`
 - `staging/mu-plugins/staging.php`: Mails an Mailpit, Suchmaschinen aus, "LOCAL STAGING" in der Admin-Leiste
 - `.db.template.env`: Vorlage für die Config je Seite
+- `sites-config/<site>.env.example`: gesicherte Einstellungen je Seite **ohne Passwörter** (im Git); `make SITE=<site> init-site` erzeugt daraus `.db.<site>.env` mit neuen Zufallspasswörtern
+- `scripts/init-site.sh`: Implementierung von `init-site` (überschreibt nie eine bestehende Config)
 
 ## Seiten (`SITE`)
 
 Pro Seite eine Config `.db.<site>.env` (nicht im Git) und Daten unter `sites/<site>/{db-backups,wp-content}` (nicht im Git).
-Befehle immer mit `make SITE=<site> …`. Ohne `SITE` gelten `.db.env`, `db-backups/`, `wp-content/`.
+Befehle immer mit `make SITE=<site> …`. Neue Seite: `make SITE=<site> init-site`. Ohne `SITE` gelten `.db.env`, `db-backups/`, `wp-content/`.
 Aktuell eingerichtet:
 - `lincoln` (https://www.lincoln-darmstadt.de, Backups in Google Drive, Ports 8080/3306/8025)
 - `heinersyndikat` (https://heinersyndikat.de, Backups per FTPES über rclone-Remote `heiner-ftp`, WP 7.1.5/PHP 8.2/MySQL 5.7.35, Ports 8081/3307/8026)
