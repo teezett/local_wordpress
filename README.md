@@ -43,7 +43,9 @@ make SITE=seite-b up
 `init-site` nimmt `sites-config/<name>.env.example` als Vorlage (ohne Passwörter, im Git) und erzeugt
 neue Zufallspasswörter. Gibt es keine Vorlage, wird `.db.template.env` verwendet und muss angepasst werden
 (`PROD_URL`, Versionen, Ports; bei mehreren Seiten gleichzeitig `WP_PORT`, `DB_PORT`, `MAILPIT_PORT` verschieden).
-Die echten `.db.<name>.env` bleiben außerhalb von Git. Bei neuen Seiten die Vorlage ohne Passwörter nach
+Die echten `.db.<name>.env` bleiben außerhalb von Git. Nach Änderungen an einer Config (Plugins, Ports, Versionen …)
+`make SITE=<name> export-site` ausführen: Es schreibt die Vorlage neu (Passwörter maskiert) und zeigt die Änderungen;
+danach `sites-config/<name>.env.example` committen. Bei neuen Seiten die Vorlage ohne Passwörter nach
 `sites-config/` kopieren, damit sich die Einstellungen sichern lassen. Zugangsdaten für Google Drive/FTP liegen
 in `~/.config/rclone/rclone.conf` und müssen auf einem neuen Rechner mit `rclone config` neu eingerichtet werden.
 

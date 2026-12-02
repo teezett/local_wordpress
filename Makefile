@@ -17,7 +17,7 @@ DC = docker compose --env-file ${CREDENTIALS_FILE} -f docker-compose.yml
 
 .DEFAULT_GOAL := help
 SHELL := /bin/bash
-.PHONY: init-site fetch-backups restore-files restore-all help check ps logs up db-up down reset restore-db search-replace wp
+.PHONY: export-site init-site fetch-backups restore-files restore-all help check ps logs up db-up down reset restore-db search-replace wp
 
 help:
 	@echo "# Local wordpress instance"
@@ -76,3 +76,7 @@ restore-all: restore-files restore-db ## Dateien UND Datenbank aus der Sicherung
 init-site: ## Config + Ordner einer Seite anlegen: make SITE=name init-site (aus sites-config/<name>.env.example, neue Zufallspasswoerter)
 	@test -n "${SITE}" || { echo "SITE fehlt: make SITE=name init-site"; exit 1; }
 	scripts/init-site.sh "${SITE}"
+
+export-site: ## Einstellungen der Seite als Vorlage ohne Passwoerter nach sites-config/ schreiben: make SITE=name export-site
+	@test -n "${SITE}" || { echo "SITE fehlt: make SITE=name export-site"; exit 1; }
+	scripts/export-site.sh "${SITE}"

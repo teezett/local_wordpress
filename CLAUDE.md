@@ -13,6 +13,7 @@ Daten kommen aus UpdraftPlus-Backups. Sprache im Projekt: Deutsch (Kommentare, R
 - `.db.template.env`: Vorlage für die Config je Seite
 - `sites-config/<site>.env.example`: gesicherte Einstellungen je Seite **ohne Passwörter** (im Git); `make SITE=<site> init-site` erzeugt daraus `.db.<site>.env` mit neuen Zufallspasswörtern
 - `scripts/init-site.sh`: Implementierung von `init-site` (überschreibt nie eine bestehende Config)
+- `scripts/export-site.sh`: `make SITE=<site> export-site` schreibt die Vorlage aus der echten Config neu (Werte von `*PASS|SECRET|TOKEN|PRIVATE|KEY` → `CHANGE_ME`). **Nach jeder Änderung an einer `.db.<site>.env` ausführen und die Vorlage committen.**
 
 ## Seiten (`SITE`)
 
